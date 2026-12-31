@@ -2,8 +2,6 @@
 import { ref, computed } from 'vue'
 import { RouterLink } from 'vue-router'
 import { Search } from 'lucide-vue-next'
-import LeftSidebar from '@/components/layout/LeftSidebar.vue'
-import AppFooter from '@/components/layout/AppFooter.vue'
 import { allMethodGroups } from '@/data/methods'
 
 const query = ref('')
@@ -41,11 +39,8 @@ const totalVisible = computed(() => filteredGroups.value.reduce((acc, g) => acc 
 </script>
 
 <template>
-  <div class="docs-shell">
-    <LeftSidebar />
-    <div class="cs-main">
-      <main class="cs-content">
-        <header class="cs-header">
+  <main class="cs-content">
+    <header class="cs-header">
           <div class="cs-pills">
             <span class="pill accent">Quick Reference</span>
             <span class="pill java8">Java 8 Only</span>
@@ -110,30 +105,13 @@ const totalVisible = computed(() => filteredGroups.value.reduce((acc, g) => acc 
           </div>
         </section>
 
-        <p v-if="!filteredGroups.length" class="cs-empty">
-          No methods match your current filters. Clear the search or choose "All 7 modules".
-        </p>
-      </main>
-      <AppFooter />
-    </div>
-  </div>
+    <p v-if="!filteredGroups.length" class="cs-empty">
+      No methods match your current filters. Clear the search or choose "All 7 modules".
+    </p>
+  </main>
 </template>
 
 <style scoped>
-.docs-shell {
-  display: flex;
-  max-width: var(--container-max-width);
-  margin: 0 auto;
-  min-height: calc(100vh - var(--header-height));
-}
-
-.cs-main {
-  flex: 1;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-}
-
 .cs-content {
   flex: 1;
   width: 100%;

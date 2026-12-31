@@ -1,9 +1,7 @@
 <script setup>
-import { computed } from 'vue'
+import { computed, watch } from 'vue'
 import { useRoute, RouterLink } from 'vue-router'
 import { ArrowLeft } from 'lucide-vue-next'
-import LeftSidebar from '@/components/layout/LeftSidebar.vue'
-import AppFooter from '@/components/layout/AppFooter.vue'
 import DateFormatterTool from '@/components/playgrounds/DateFormatterTool.vue'
 import DateDifferenceTool from '@/components/playgrounds/DateDifferenceTool.vue'
 import AgeCalculatorTool from '@/components/playgrounds/AgeCalculatorTool.vue'
@@ -14,56 +12,46 @@ import DateManipulationTool from '@/components/playgrounds/DateManipulationTool.
 
 const route = useRoute()
 
-const tools = {
-  'date-formatter': DateFormatterTool,
-  'date-difference': DateDifferenceTool,
-  'age-calculator': AgeCalculatorTool,
-  'time-calculator': TimeCalculatorTool,
-  'timezone-converter': TimezoneConverterTool,
-  'duration-calculator': DurationCalculatorTool,
-  'date-manipulation': DateManipulationTool
+const toolRegistry = {
+  'date-formatter': { component: DateFormatterTool, title: 'Date Formatter' },
+  'date-difference': { component: DateDifferenceTool, title: 'Date Difference Calculator' },
+  'age-calculator': { component: AgeCalculatorTool, title: 'Age Calculator' },
+  'time-calculator': { component: TimeCalculatorTool, title: 'Time Calculator' },
+  'timezone-converter': { component: TimezoneConverterTool, title: 'Timezone Converter' },
+  'duration-calculator': { component: DurationCalculatorTool, title: 'Duration Calculator' },
+  'date-manipulation': { component: DateManipulationTool, title: 'Date Manipulation Playground' }
 }
 
-const activeComponent = computed(() => tools[route.params.tool] || null)
+const activeTool = computed(() => toolRegistry[route.params.tool] || null)
+
+watch(
+  activeTool,
+  (tool) => {
+    document.title = tool
+      ? `${tool.title} — Java 8 DateTime Docs`
+      : 'Playground Not Found — Java 8 DateTime Docs'
+  },
+  { immediate: true }
+)
 </script>
 
 <template>
-  <div class="docs-shell">
-    <LeftSidebar />
-    <div class="pg-main">
-      <main class="pg-content">
-        <RouterLink to="/playgrounds" class="back-link">
-          <ArrowLeft :size="14" /> All Playgrounds
-        </RouterLink>
+  <main class="pg-content">
+    <RouterLink to="/playgrounds" class="back-link">
+      <ArrowLeft :size="14" /> All Playgrounds
+    </RouterLink>
 
-        <component :is="activeComponent" v-if="activeComponent" />
+    <component :is="activeTool.component" v-if="activeTool" />
 
-        <div v-else class="pg-missing">
-          <h1>Playground not found</h1>
-          <p>Choose one of the 7 interactive tools from the Playgrounds hub.</p>
-          <RouterLink to="/playgrounds">Go to Playgrounds →</RouterLink>
-        </div>
-      </main>
-      <AppFooter />
+    <div v-else class="pg-missing">
+      <h1>Playground not found</h1>
+      <p>Choose one of the 7 interactive tools from the Playgrounds hub.</p>
+      <RouterLink to="/playgrounds" class="back-home">Go to Playgrounds →</RouterLink>
     </div>
-  </div>
+  </main>
 </template>
 
 <style scoped>
-.docs-shell {
-  display: flex;
-  max-width: var(--container-max-width);
-  margin: 0 auto;
-  min-height: calc(100vh - var(--header-height));
-}
-
-.pg-main {
-  flex: 1;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-}
-
 .pg-content {
   flex: 1;
   max-width: 1020px;
@@ -88,6 +76,13 @@ const activeComponent = computed(() => tools[route.params.tool] || null)
 
 .pg-missing {
   padding: 2rem 0;
+}
+
+.back-home {
+  display: inline-block;
+  margin-top: 0.75rem;
+  color: var(--accent);
+  font-weight: 600;
 }
 
 @media (max-width: 640px) {

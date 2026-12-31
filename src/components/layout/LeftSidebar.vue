@@ -3,11 +3,14 @@ import { ref, computed, watch } from 'vue'
 import { useRoute, RouterLink } from 'vue-router'
 import { ChevronRight, Filter } from 'lucide-vue-next'
 import { sidebarGroups } from '@/config/navigation'
+import { normalizePath } from '@/router'
 import { useSidebar } from '@/composables/useSidebar'
 
 const route = useRoute()
 const { isMobileMenuOpen, closeMobileMenu, isGroupExpanded, toggleGroup, ensureGroupExpanded } = useSidebar()
 const filterText = ref('')
+
+const currentPath = computed(() => normalizePath(route.path))
 
 const filteredGroups = computed(() => {
   const q = filterText.value.trim().toLowerCase()
@@ -25,7 +28,7 @@ const filteredGroups = computed(() => {
 })
 
 watch(
-  () => route.path,
+  currentPath,
   (newPath) => {
     const owner = sidebarGroups.find((g) => g.items.some((i) => i.to === newPath))
     if (owner) ensureGroupExpanded(owner.id)
@@ -36,58 +39,59 @@ watch(
 </script>
 
 <template>
-  <div>
+  <Teleport to="body">
     <div v-if="isMobileMenuOpen" class="sidebar-backdrop" @click="closeMobileMenu" />
-    <aside class="left-sidebar" :class="{ open: isMobileMenuOpen }" aria-label="Documentation sidebar">
-      <div class="sidebar-filter-wrap">
-        <Filter :size="14" class="filter-icon" />
-        <input
-          v-model="filterText"
-          type="search"
-          class="sidebar-filter"
-          placeholder="Filter topics..."
-          aria-label="Filter sidebar topics"
-        />
+  </Teleport>
+
+  <aside class="left-sidebar" :class="{ open: isMobileMenuOpen }" aria-label="Documentation sidebar">
+    <div class="sidebar-filter-wrap">
+      <Filter :size="14" class="filter-icon" />
+      <input
+        v-model="filterText"
+        type="search"
+        class="sidebar-filter"
+        placeholder="Filter topics..."
+        aria-label="Filter sidebar topics"
+      />
+    </div>
+
+    <nav class="sidebar-nav">
+      <div v-for="group in filteredGroups" :key="group.id" class="sidebar-group">
+        <button
+          class="group-header"
+          type="button"
+          :aria-expanded="filterText.trim() ? true : isGroupExpanded(group.id)"
+          @click="toggleGroup(group.id)"
+        >
+          <span class="group-title-wrap">
+            <span class="group-title">{{ group.title }}</span>
+            <span v-if="group.badge" class="group-badge">{{ group.badge }}</span>
+          </span>
+          <ChevronRight
+            :size="15"
+            class="chevron"
+            :class="{ expanded: filterText.trim() || isGroupExpanded(group.id) }"
+          />
+        </button>
+
+        <ul v-show="filterText.trim() || isGroupExpanded(group.id)" class="group-items">
+          <li v-for="item in group.items" :key="item.to">
+            <RouterLink
+              :to="item.to"
+              class="sidebar-link"
+              :class="{ active: currentPath === item.to }"
+              @click="closeMobileMenu"
+            >
+              {{ item.title }}
+            </RouterLink>
+          </li>
+        </ul>
       </div>
-
-      <nav class="sidebar-nav">
-        <div v-for="group in filteredGroups" :key="group.id" class="sidebar-group">
-          <button
-            class="group-header"
-            type="button"
-            :aria-expanded="filterText.trim() ? true : isGroupExpanded(group.id)"
-            @click="toggleGroup(group.id)"
-          >
-            <span class="group-title-wrap">
-              <span class="group-title">{{ group.title }}</span>
-              <span v-if="group.badge" class="group-badge">{{ group.badge }}</span>
-            </span>
-            <ChevronRight
-              :size="15"
-              class="chevron"
-              :class="{ expanded: filterText.trim() || isGroupExpanded(group.id) }"
-            />
-          </button>
-
-          <ul v-show="filterText.trim() || isGroupExpanded(group.id)" class="group-items">
-            <li v-for="item in group.items" :key="item.to">
-              <RouterLink
-                :to="item.to"
-                class="sidebar-link"
-                :class="{ active: route.path === item.to }"
-                @click="closeMobileMenu"
-              >
-                {{ item.title }}
-              </RouterLink>
-            </li>
-          </ul>
-        </div>
-        <p v-if="!filteredGroups.length" class="no-filter-results">
-          No topics match "{{ filterText }}".
-        </p>
-      </nav>
-    </aside>
-  </div>
+      <p v-if="!filteredGroups.length" class="no-filter-results">
+        No topics match "{{ filterText }}".
+      </p>
+    </nav>
+  </aside>
 </template>
 
 <style scoped>
@@ -198,9 +202,10 @@ watch(
   margin: 0.1rem 0;
   border-radius: var(--radius-sm);
   font-size: 0.845rem;
+  font-weight: 500;
   line-height: 1.4;
   color: var(--text-secondary);
-  transition: all 0.12s ease;
+  transition: color 0.12s ease, background-color 0.12s ease;
 }
 
 .sidebar-link:hover {

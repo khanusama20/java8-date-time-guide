@@ -3,7 +3,7 @@ export const headerNav = [
   { label: 'API Modules', to: '/classes/local-date/overview', match: '/classes' },
   { label: 'Use Cases', to: '/use-cases', match: '/use-cases' },
   { label: 'Playgrounds', to: '/playgrounds', match: '/playgrounds' },
-  { label: 'Cheat Sheet', to: '/reference/method-cheat-sheet', match: '/reference' }
+  { label: 'Reference', to: '/reference/method-cheat-sheet', match: '/reference' }
 ]
 
 export const sidebarGroups = [

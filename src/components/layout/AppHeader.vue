@@ -1,9 +1,10 @@
 <script setup>
-import { computed } from 'vue'
+import { computed, watch } from 'vue'
 import { useRoute, RouterLink } from 'vue-router'
 import { Menu, Search, Sun, Moon, X } from 'lucide-vue-next'
-import { headerNav } from '@/config/navigation'
+import { headerNav, moduleCards } from '@/config/navigation'
 import { siteConfig } from '@/config/siteConfig'
+import { normalizePath } from '@/router'
 import { useTheme } from '@/composables/useTheme'
 import { useSearch } from '@/composables/useSearch'
 import { useSidebar } from '@/composables/useSidebar'
@@ -11,17 +12,25 @@ import { useSidebar } from '@/composables/useSidebar'
 const route = useRoute()
 const { theme, toggleTheme } = useTheme()
 const { openSearch } = useSearch()
-const { isMobileMenuOpen, toggleMobileMenu } = useSidebar()
+const { isMobileMenuOpen, toggleMobileMenu, closeMobileMenu } = useSidebar()
 
-const isHome = computed(() => route.path === '/')
+const hasSidebar = computed(() => Boolean(route.meta?.hasSidebar))
+const showFallbackMobileNav = computed(() => !hasSidebar.value && isMobileMenuOpen.value)
 
 function isActive(item) {
-  return route.path.startsWith(item.match)
+  return normalizePath(route.path).startsWith(item.match)
 }
+
+watch(
+  () => normalizePath(route.path),
+  () => {
+    closeMobileMenu()
+  }
+)
 </script>
 
 <template>
-  <header class="app-header" :class="{ 'is-home': isHome }">
+  <header class="app-header">
     <div class="header-inner">
       <div class="header-left">
         <button
@@ -92,6 +101,44 @@ function isActive(item) {
         </div>
       </div>
     </div>
+
+    <!-- Fallback mobile navigation drawer on pages without LeftSidebar (Home & 404) -->
+    <Teleport to="body">
+      <div v-if="showFallbackMobileNav" class="mobile-nav-backdrop" @click="closeMobileMenu" />
+      <nav
+        v-if="showFallbackMobileNav"
+        class="mobile-nav-drawer"
+        aria-label="Mobile navigation"
+      >
+        <div class="mobile-nav-section">
+          <div class="mobile-nav-heading">Navigate</div>
+          <RouterLink
+            v-for="item in headerNav"
+            :key="item.to"
+            :to="item.to"
+            class="mobile-nav-link"
+            :class="{ active: isActive(item) }"
+            @click="closeMobileMenu"
+          >
+            {{ item.label }}
+          </RouterLink>
+        </div>
+
+        <div class="mobile-nav-section">
+          <div class="mobile-nav-heading">The 7 Modules</div>
+          <RouterLink
+            v-for="mod in moduleCards"
+            :key="mod.id"
+            :to="mod.to"
+            class="mobile-nav-link mod-link"
+            @click="closeMobileMenu"
+          >
+            <span>{{ mod.name }}</span>
+            <span class="mod-tag">{{ mod.tag }}</span>
+          </RouterLink>
+        </div>
+      </nav>
+    </Teleport>
   </header>
 </template>
 
@@ -232,7 +279,7 @@ function isActive(item) {
   border: 1px solid transparent;
   background: transparent;
   color: var(--text-secondary);
-  transition: all 0.15s ease;
+  transition: color 0.15s ease, background-color 0.15s ease;
 }
 
 .icon-btn:hover {
@@ -242,6 +289,11 @@ function isActive(item) {
 
 .mobile-menu-btn,
 .mobile-search-btn {
+  display: none;
+}
+
+.mobile-nav-backdrop,
+.mobile-nav-drawer {
   display: none;
 }
 
@@ -267,6 +319,70 @@ function isActive(item) {
   .header-utils {
     padding-left: 0;
     border-left: none;
+  }
+  .mobile-nav-backdrop {
+    display: block;
+    position: fixed;
+    inset: var(--header-height) 0 0 0;
+    background: rgba(15, 23, 42, 0.45);
+    z-index: 44;
+  }
+  .mobile-nav-drawer {
+    display: block;
+    position: fixed;
+    top: var(--header-height);
+    left: 0;
+    bottom: 0;
+    width: min(300px, 86vw);
+    z-index: 45;
+    overflow-y: auto;
+    padding: 1rem 0.9rem 2rem;
+    background: var(--bg-page);
+    border-right: 1px solid var(--border-subtle);
+    box-shadow: var(--shadow-lg);
+  }
+  .mobile-nav-section + .mobile-nav-section {
+    margin-top: 1.25rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border-subtle);
+  }
+  .mobile-nav-heading {
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-muted);
+    padding: 0 0.55rem 0.45rem;
+  }
+  .mobile-nav-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 0.48rem 0.55rem;
+    border-radius: var(--radius-sm);
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    transition: color 0.12s ease, background-color 0.12s ease;
+  }
+  .mobile-nav-link:hover {
+    background: var(--bg-hover);
+    color: var(--text-primary);
+  }
+  .mobile-nav-link.active {
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-weight: 600;
+  }
+  .mod-tag {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    padding: 0.08rem 0.36rem;
+    border-radius: 4px;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    color: var(--text-muted);
   }
 }
 

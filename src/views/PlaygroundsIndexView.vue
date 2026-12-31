@@ -1,59 +1,37 @@
 <script setup>
 import { RouterLink } from 'vue-router'
 import { Sparkles, ArrowRight } from 'lucide-vue-next'
-import LeftSidebar from '@/components/layout/LeftSidebar.vue'
-import AppFooter from '@/components/layout/AppFooter.vue'
 import JsSimulationNotice from '@/components/playgrounds/JsSimulationNotice.vue'
 import { playgroundCards } from '@/config/navigation'
 </script>
 
 <template>
-  <div class="docs-shell">
-    <LeftSidebar />
-    <div class="pg-main">
-      <main class="pg-content">
-        <div class="pg-header">
-          <span class="pg-kicker">Interactive Tools</span>
-          <h1>Java 8 Date &amp; Time Playgrounds</h1>
-          <p>
-            Experiment with date formatting, differences, ages, time calculations, time zones, durations, and immutable method chaining — with live Java 8 reference code generated as you tweak inputs.
-          </p>
-        </div>
-
-        <JsSimulationNotice />
-
-        <div class="tool-grid">
-          <RouterLink v-for="tool in playgroundCards" :key="tool.id" :to="tool.to" class="tool-card">
-            <div class="tool-top">
-              <span class="tool-icon"><Sparkles :size="16" /></span>
-              <span class="tool-badge">{{ tool.badge }}</span>
-            </div>
-            <h2>{{ tool.title }}</h2>
-            <p>{{ tool.description }}</p>
-            <span class="tool-cta">Open playground <ArrowRight :size="14" /></span>
-          </RouterLink>
-        </div>
-      </main>
-      <AppFooter />
+  <main class="pg-content">
+    <div class="pg-header">
+      <span class="pg-kicker">Interactive Tools</span>
+      <h1>Java 8 Date &amp; Time Playgrounds</h1>
+      <p>
+        Experiment with date formatting, differences, ages, time calculations, time zones, durations, and immutable method chaining — with live Java 8 reference code generated as you tweak inputs.
+      </p>
     </div>
-  </div>
+
+    <JsSimulationNotice />
+
+    <div class="tool-grid">
+      <RouterLink v-for="tool in playgroundCards" :key="tool.id" :to="tool.to" class="tool-card">
+        <div class="tool-top">
+          <span class="tool-icon"><Sparkles :size="16" /></span>
+          <span class="tool-badge">{{ tool.badge }}</span>
+        </div>
+        <h2>{{ tool.title }}</h2>
+        <p>{{ tool.description }}</p>
+        <span class="tool-cta">Open playground <ArrowRight :size="14" /></span>
+      </RouterLink>
+    </div>
+  </main>
 </template>
 
 <style scoped>
-.docs-shell {
-  display: flex;
-  max-width: var(--container-max-width);
-  margin: 0 auto;
-  min-height: calc(100vh - var(--header-height));
-}
-
-.pg-main {
-  flex: 1;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-}
-
 .pg-content {
   flex: 1;
   max-width: 980px;

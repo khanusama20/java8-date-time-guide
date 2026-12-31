@@ -4,6 +4,7 @@ import searchDocs from 'virtual:search-index'
 import { playgroundCards } from '@/config/navigation'
 
 const isSearchOpen = ref(false)
+const query = ref('')
 let miniSearchInstance = null
 
 function getSearchEngine() {
@@ -39,8 +40,6 @@ function getSearchEngine() {
 }
 
 export function useSearch() {
-  const query = ref('')
-
   const results = computed(() => {
     const trimmed = query.value.trim()
     if (!trimmed) return []

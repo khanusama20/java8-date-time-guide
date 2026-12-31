@@ -36,12 +36,18 @@ export function bindCodeCopyButtons(containerEl) {
       if (!codeEl) return
       const ok = await copyText(codeEl.textContent || '')
       if (ok) {
+        if (btn.dataset.timerId) {
+          clearTimeout(Number(btn.dataset.timerId))
+        }
         btn.textContent = 'Copied!'
         btn.classList.add('copied')
-        setTimeout(() => {
+        const timerId = setTimeout(() => {
+          if (!btn.isConnected) return
           btn.textContent = 'Copy'
           btn.classList.remove('copied')
+          delete btn.dataset.timerId
         }, 1800)
+        btn.dataset.timerId = String(timerId)
       }
     })
   })

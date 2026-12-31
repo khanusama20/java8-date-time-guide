@@ -7,7 +7,10 @@ import { useSearch } from '@/composables/useSearch'
 const router = useRouter()
 const { isSearchOpen, query, results, openSearch, closeSearch } = useSearch()
 const inputRef = ref(null)
+const modalRef = ref(null)
 const selectedIndex = ref(0)
+let lastFocusedEl = null
+let previousBodyOverflow = ''
 
 const quickSuggestions = [
   'LocalDate',
@@ -19,11 +22,29 @@ const quickSuggestions = [
   'age calculator'
 ]
 
+function lockBodyScroll() {
+  if (typeof document === 'undefined') return
+  previousBodyOverflow = document.body.style.overflow
+  document.body.style.overflow = 'hidden'
+}
+
+function unlockBodyScroll() {
+  if (typeof document === 'undefined') return
+  document.body.style.overflow = previousBodyOverflow
+}
+
 watch(isSearchOpen, async (open) => {
   if (open) {
+    lastFocusedEl = document.activeElement instanceof HTMLElement ? document.activeElement : null
+    lockBodyScroll()
     selectedIndex.value = 0
     await nextTick()
     inputRef.value?.focus()
+  } else {
+    unlockBodyScroll()
+    await nextTick()
+    lastFocusedEl?.focus?.()
+    lastFocusedEl = null
   }
 })
 
@@ -32,6 +53,7 @@ watch(results, () => {
 })
 
 function goTo(route) {
+  lastFocusedEl = null
   closeSearch()
   router.push(route)
 }
@@ -46,6 +68,20 @@ function handleKeydown(e) {
   if (!isSearchOpen.value) return
   if (e.key === 'Escape') {
     closeSearch()
+  } else if (e.key === 'Tab' && modalRef.value) {
+    const focusables = modalRef.value.querySelectorAll(
+      'button:not([disabled]), input:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])'
+    )
+    if (!focusables.length) return
+    const first = focusables[0]
+    const last = focusables[focusables.length - 1]
+    if (e.shiftKey && document.activeElement === first) {
+      e.preventDefault()
+      last.focus()
+    } else if (!e.shiftKey && document.activeElement === last) {
+      e.preventDefault()
+      first.focus()
+    }
   } else if (e.key === 'ArrowDown' && results.value.length) {
     e.preventDefault()
     selectedIndex.value = (selectedIndex.value + 1) % results.value.length
@@ -59,13 +95,16 @@ function handleKeydown(e) {
 }
 
 onMounted(() => window.addEventListener('keydown', handleKeydown))
-onBeforeUnmount(() => window.removeEventListener('keydown', handleKeydown))
+onBeforeUnmount(() => {
+  window.removeEventListener('keydown', handleKeydown)
+  if (isSearchOpen.value) unlockBodyScroll()
+})
 </script>
 
 <template>
   <Teleport to="body">
     <div v-if="isSearchOpen" class="search-overlay" role="dialog" aria-modal="true" aria-label="Search documentation" @click.self="closeSearch">
-      <div class="search-modal">
+      <div ref="modalRef" class="search-modal">
         <div class="search-input-row">
           <Search :size="18" class="search-icon" />
           <input
