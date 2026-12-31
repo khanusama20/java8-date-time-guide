@@ -1,0 +1,32 @@
+{
+  "name": "java8-datetime-docs",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "audit:java8": "node scripts/verify-java-examples.mjs"
+  },
+  "dependencies": {
+    "lucide-vue-next": "^0.511.0",
+    "minisearch": "^7.1.2",
+    "vue": "^3.5.13",
+    "vue-router": "^4.5.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^5.2.3",
+    "@vue/test-utils": "^2.4.6",
+    "gray-matter": "^4.0.3",
+    "jsdom": "^26.1.0",
+    "markdown-it": "^14.1.0",
+    "markdown-it-anchor": "^9.2.0",
+    "markdown-it-container": "^4.0.0",
+    "shiki": "^3.4.2",
+    "vite": "^6.3.5",
+    "vitest": "^3.1.4"
+  }
+}

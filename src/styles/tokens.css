@@ -1,0 +1,141 @@
+:root {
+  /* Palette: Light Mode (Vue/VitePress clarity + Teal primary + Java Amber accent) */
+  --bg-page: #ffffff;
+  --bg-surface: #f8fafc;
+  --bg-elevated: #ffffff;
+  --bg-code: #f6f8fa;
+  --bg-header: rgba(255, 255, 255, 0.88);
+  --bg-hover: #f1f5f9;
+  --bg-active: #ecfdf5;
+
+  --text-primary: #0f172a;
+  --text-secondary: #334155;
+  --text-muted: #64748b;
+  --text-faint: #94a3b8;
+
+  --border-subtle: #e2e8f0;
+  --border-strong: #cbd5e1;
+
+  --accent: #0f766e;
+  --accent-hover: #0d9488;
+  --accent-soft: #f0fdfa;
+  --accent-border: #99f6e4;
+
+  --java-accent: #c2410c;
+  --java-soft: #fff7ed;
+  --java-border: #fed7aa;
+
+  /* Callouts */
+  --tip-bg: #f0fdfa;
+  --tip-border: #0d9488;
+  --tip-text: #115e59;
+
+  --info-bg: #eff6ff;
+  --info-border: #2563eb;
+  --info-text: #1e40af;
+
+  --warning-bg: #fffbeb;
+  --warning-border: #d97706;
+  --warning-text: #92400e;
+
+  --mistake-bg: #fff1f2;
+  --mistake-border: #e11d48;
+  --mistake-text: #9f1239;
+
+  --interview-bg: #f5f3ff;
+  --interview-border: #6366f1;
+  --interview-text: #3730a3;
+
+  --output-bg: #0f172a;
+  --output-header: #1e293b;
+  --output-border: #334155;
+  --output-text: #e2e8f0;
+
+  /* Layout */
+  --header-height: 60px;
+  --sidebar-width: 276px;
+  --toc-width: 232px;
+  --content-max-width: 780px;
+  --container-max-width: 1440px;
+
+  /* Typography */
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Radii & Shadows */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
+  --shadow-md: 0 6px 20px rgba(15, 23, 42, 0.08);
+  --shadow-lg: 0 18px 40px rgba(15, 23, 42, 0.16);
+}
+
+[data-theme='dark'] {
+  --bg-page: #0f1117;
+  --bg-surface: #161a23;
+  --bg-elevated: #1c212c;
+  --bg-code: #161b22;
+  --bg-header: rgba(15, 17, 23, 0.86);
+  --bg-hover: #1e2430;
+  --bg-active: rgba(45, 212, 191, 0.12);
+
+  --text-primary: #f1f5f9;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+  --text-faint: #64748b;
+
+  --border-subtle: #262c3a;
+  --border-strong: #374151;
+
+  --accent: #2dd4bf;
+  --accent-hover: #5eead4;
+  --accent-soft: rgba(45, 212, 191, 0.1);
+  --accent-border: rgba(45, 212, 191, 0.3);
+
+  --java-accent: #fb923c;
+  --java-soft: rgba(251, 146, 60, 0.12);
+  --java-border: rgba(251, 146, 60, 0.35);
+
+  --tip-bg: rgba(20, 184, 166, 0.1);
+  --tip-border: #2dd4bf;
+  --tip-text: #99f6e4;
+
+  --info-bg: rgba(59, 130, 246, 0.1);
+  --info-border: #60a5fa;
+  --info-text: #bfdbfe;
+
+  --warning-bg: rgba(245, 158, 11, 0.1);
+  --warning-border: #fbbf24;
+  --warning-text: #fde68a;
+
+  --mistake-bg: rgba(244, 63, 94, 0.1);
+  --mistake-border: #fb7185;
+  --mistake-text: #fecdd3;
+
+  --interview-bg: rgba(99, 102, 241, 0.12);
+  --interview-border: #818cf8;
+  --interview-text: #c7d2fe;
+
+  --output-bg: #0b0e14;
+  --output-header: #131822;
+  --output-border: #262c3a;
+  --output-text: #e2e8f0;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.35);
+  --shadow-lg: 0 20px 48px rgba(0, 0, 0, 0.55);
+}
+
+/* Shiki dual-theme CSS variable binding */
+.shiki,
+.shiki span {
+  color: var(--shiki-light);
+  background-color: transparent;
+}
+
+[data-theme='dark'] .shiki,
+[data-theme='dark'] .shiki span {
+  color: var(--shiki-dark);
+  background-color: transparent;
+}
