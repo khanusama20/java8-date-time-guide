@@ -1,7 +1,16 @@
 .doc-prose {
   color: var(--text-secondary);
-  font-size: 15.5px;
+  font-family: var(--font-content);
+  font-size: 15px;
+  font-weight: 400;
   line-height: 1.72;
+}
+
+.doc-prose h1,
+.doc-prose h2,
+.doc-prose h3,
+.doc-prose h4 {
+  font-family: var(--font-sans);
 }
 
 .doc-prose > * + * {
@@ -168,6 +177,7 @@
   padding: 0.45rem 0.85rem;
   background: var(--bg-surface);
   border-bottom: 1px solid var(--border-subtle);
+  font-family: var(--font-sans);
   font-size: 0.78rem;
 }
 

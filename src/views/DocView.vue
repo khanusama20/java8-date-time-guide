@@ -247,8 +247,10 @@ function onDocRendered() {
 }
 
 .doc-lead {
-  font-size: 1.04rem;
-  line-height: 1.6;
+  font-family: var(--font-content);
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.65;
   color: var(--text-secondary);
 }
 
