@@ -221,6 +221,8 @@ function onDocRendered() {
 .docs-body {
   position: relative;
   flex: 1;
+  width: 100%;
+  min-width: 0;
   display: flex;
   justify-content: center;
   gap: 1.5rem;

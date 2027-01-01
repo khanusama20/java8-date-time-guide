@@ -15,6 +15,8 @@ import SearchModal from '@/components/search/SearchModal.vue'
 <style scoped>
 .app-root {
   min-height: 100vh;
+  width: 100%;
+  min-width: 0;
   display: flex;
   flex-direction: column;
 }

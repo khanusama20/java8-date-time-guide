@@ -1,4 +1,7 @@
 .doc-prose {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
   color: var(--text-secondary);
   font-family: var(--font-content);
   font-size: 15px;
@@ -175,6 +178,9 @@
 
 /* Enhanced Code Blocks */
 .code-block {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
   margin: 1.2rem 0;
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
@@ -264,6 +270,9 @@
 
 /* Custom Callout Blocks */
 .custom-block {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
   margin: 1.25rem 0;
   padding: 0.9rem 1.1rem;
   border-radius: var(--radius-md);
@@ -348,6 +357,9 @@
 }
 
 .custom-block.output .custom-block-body {
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
   padding: 0.75rem 1rem;
   font-family: var(--font-mono);
   font-size: 0.84rem;
@@ -439,6 +451,10 @@ details.custom-block.interview > .custom-block-body {
   background: var(--accent-soft);
   border: 1px solid var(--accent-border);
   border-left: 4px solid var(--accent);
+}
+
+.playground-callout-content {
+  min-width: 0;
 }
 
 .playground-callout-label {

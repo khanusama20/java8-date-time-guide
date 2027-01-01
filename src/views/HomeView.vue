@@ -138,6 +138,11 @@ import AppFooter from '@/components/layout/AppFooter.vue'
 </template>
 
 <style scoped>
+.home-view {
+  width: 100%;
+  min-width: 0;
+}
+
 .hero {
   padding: 4.5rem 1.25rem 3.5rem;
   background:

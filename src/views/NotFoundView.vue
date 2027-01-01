@@ -19,7 +19,9 @@ const { openSearch } = useSearch()
 
 <style scoped>
 .not-found {
+  width: 100%;
   max-width: 560px;
+  min-width: 0;
   margin: 5rem auto;
   padding: 0 1.25rem;
   text-align: center;

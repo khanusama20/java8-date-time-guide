@@ -15,6 +15,8 @@ import { siteConfig } from '@/config/siteConfig'
 
 <style scoped>
 .app-footer {
+  width: 100%;
+  min-width: 0;
   border-top: 1px solid var(--border-subtle);
   padding: 1.5rem 1rem;
   background: var(--bg-surface);
