@@ -56,6 +56,7 @@ watch(
   flex: 1;
   max-width: 1020px;
   width: 100%;
+  min-width: 0;
   margin: 0 auto;
   padding: 1.6rem 2rem 3.5rem;
 }
@@ -87,7 +88,7 @@ watch(
 
 @media (max-width: 640px) {
   .pg-content {
-    padding: 1.25rem 1rem 2.5rem;
+    padding: 1.15rem 0.85rem 2.5rem;
   }
 }
 </style>

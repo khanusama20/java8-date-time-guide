@@ -36,6 +36,8 @@ defineProps({
 }
 
 .pager-card {
+  min-width: 0;
+  overflow-wrap: break-word;
   display: flex;
   flex-direction: column;
   gap: 0.18rem;

@@ -275,10 +275,15 @@ import AppFooter from '@/components/layout/AppFooter.vue'
   margin-left: 0.4rem;
   font-family: var(--font-mono);
   color: var(--text-muted);
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .preview-tag {
   margin-left: auto;
+  flex-shrink: 0;
   padding: 0.08rem 0.45rem;
   border-radius: 999px;
   font-size: 0.68rem;
@@ -341,11 +346,12 @@ import AppFooter from '@/components/layout/AppFooter.vue'
 
 .module-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
   gap: 1rem;
 }
 
 .module-card {
+  min-width: 0;
   display: flex;
   flex-direction: column;
   gap: 0.55rem;
@@ -410,11 +416,12 @@ import AppFooter from '@/components/layout/AppFooter.vue'
 
 .features-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
   gap: 1.1rem;
 }
 
 .feature-card {
+  min-width: 0;
   padding: 1.25rem;
   border-radius: var(--radius-md);
   border: 1px solid var(--border-subtle);
@@ -445,11 +452,12 @@ import AppFooter from '@/components/layout/AppFooter.vue'
 
 .playground-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
   gap: 0.95rem;
 }
 
 .pg-card {
+  min-width: 0;
   padding: 1.1rem;
   border-radius: var(--radius-md);
   border: 1px solid var(--border-subtle);
@@ -466,11 +474,13 @@ import AppFooter from '@/components/layout/AppFooter.vue'
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 0.5rem;
   margin-bottom: 0.55rem;
 }
 
 .pg-spark {
   color: var(--accent);
+  flex-shrink: 0;
 }
 
 .pg-badge {
@@ -491,5 +501,40 @@ import AppFooter from '@/components/layout/AppFooter.vue'
 .pg-card p {
   font-size: 0.84rem;
   color: var(--text-secondary);
+}
+
+@media (max-width: 640px) {
+  .hero {
+    padding: 2.75rem 1rem 2.25rem;
+  }
+  .hero-subtitle {
+    font-size: 0.96rem;
+    margin-bottom: 1.5rem;
+  }
+  .hero-actions {
+    margin-bottom: 2rem;
+  }
+  .preview-body {
+    padding: 0.9rem 0.95rem;
+    font-size: 0.78rem;
+  }
+  .section {
+    padding: 2.5rem 1rem;
+  }
+  .section-head h2 {
+    font-size: 1.45rem;
+  }
+}
+
+@media (max-width: 420px) {
+  .hero-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .btn-primary,
+  .btn-secondary,
+  .btn-ghost {
+    justify-content: center;
+  }
 }
 </style>

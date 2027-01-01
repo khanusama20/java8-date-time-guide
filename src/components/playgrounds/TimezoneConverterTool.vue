@@ -191,9 +191,16 @@ const javaCode = computed(() => {
 .add-zone-row {
   display: flex;
   gap: 0.45rem;
+  min-width: 0;
+}
+
+.add-zone-row select {
+  flex: 1;
+  min-width: 0;
 }
 
 .add-btn {
+  flex-shrink: 0;
   padding: 0 0.9rem;
   border-radius: var(--radius-sm);
   border: 1px solid var(--accent);
@@ -213,6 +220,8 @@ const javaCode = computed(() => {
 }
 
 .zone-pill {
+  max-width: 100%;
+  overflow-wrap: anywhere;
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
@@ -258,6 +267,11 @@ const javaCode = computed(() => {
   border-radius: var(--radius-sm);
   border: 1px solid var(--border-subtle);
   background: var(--bg-elevated);
+}
+
+.tz-row-left {
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .tz-name {
@@ -309,5 +323,19 @@ const javaCode = computed(() => {
   background: var(--accent-soft);
   color: var(--accent);
   border: 1px solid var(--accent-border);
+}
+
+@media (max-width: 520px) {
+  .tz-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.4rem;
+  }
+  .tz-row-right {
+    text-align: left;
+  }
+  .tz-badges {
+    justify-content: flex-start;
+  }
 }
 </style>

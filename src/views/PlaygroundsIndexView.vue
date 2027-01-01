@@ -36,6 +36,7 @@ import { playgroundCards } from '@/config/navigation'
   flex: 1;
   max-width: 980px;
   width: 100%;
+  min-width: 0;
   margin: 0 auto;
   padding: 2rem 2rem 3.5rem;
 }
@@ -65,12 +66,13 @@ import { playgroundCards } from '@/config/navigation'
 
 .tool-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
   gap: 1rem;
   margin-top: 1.5rem;
 }
 
 .tool-card {
+  min-width: 0;
   display: flex;
   flex-direction: column;
   gap: 0.55rem;
@@ -136,7 +138,7 @@ import { playgroundCards } from '@/config/navigation'
 
 @media (max-width: 640px) {
   .pg-content {
-    padding: 1.35rem 1rem 2.5rem;
+    padding: 1.25rem 0.9rem 2.5rem;
   }
 }
 </style>

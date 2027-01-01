@@ -116,6 +116,7 @@ const totalVisible = computed(() => filteredGroups.value.reduce((acc, g) => acc 
   flex: 1;
   width: 100%;
   max-width: 1060px;
+  min-width: 0;
   margin: 0 auto;
   padding: 2rem 2rem 3.5rem;
 }
@@ -168,8 +169,8 @@ const totalVisible = computed(() => filteredGroups.value.reduce((acc, g) => acc 
 
 .search-box {
   position: relative;
-  flex: 1;
-  min-width: 240px;
+  flex: 1 1 220px;
+  min-width: 0;
 }
 
 .search-icon {
@@ -284,7 +285,19 @@ const totalVisible = computed(() => filteredGroups.value.reduce((acc, g) => acc 
 
 @media (max-width: 640px) {
   .cs-content {
-    padding: 1.35rem 1rem 2.5rem;
+    padding: 1.25rem 0.9rem 2.5rem;
+  }
+  .cs-controls {
+    flex-direction: column;
+  }
+  .search-box,
+  .cs-controls select {
+    width: 100%;
+    flex: none;
+  }
+  .search-box input,
+  .cs-controls select {
+    font-size: 16px;
   }
 }
 </style>

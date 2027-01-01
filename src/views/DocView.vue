@@ -316,9 +316,10 @@ function onDocRendered() {
 }
 
 .doc-title {
-  font-size: clamp(1.75rem, 3.2vw, 2.25rem);
+  font-size: clamp(1.6rem, 3.2vw, 2.25rem);
   line-height: 1.2;
   margin-bottom: 0.55rem;
+  overflow-wrap: break-word;
 }
 
 .doc-lead {
@@ -409,6 +410,12 @@ function onDocRendered() {
 @media (max-width: 640px) {
   .docs-content {
     padding: 1.35rem 1rem 2.5rem;
+  }
+}
+
+@media (max-width: 420px) {
+  .docs-content {
+    padding: 1.15rem 0.85rem 2.25rem;
   }
 }
 </style>

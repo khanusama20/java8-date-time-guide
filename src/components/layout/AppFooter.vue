@@ -16,9 +16,10 @@ import { siteConfig } from '@/config/siteConfig'
 <style scoped>
 .app-footer {
   border-top: 1px solid var(--border-subtle);
-  padding: 1.75rem 1.25rem;
+  padding: 1.5rem 1rem;
   background: var(--bg-surface);
   text-align: center;
+  overflow-wrap: break-word;
 }
 
 .footer-inner {

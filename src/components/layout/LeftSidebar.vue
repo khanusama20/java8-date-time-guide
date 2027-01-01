@@ -229,7 +229,7 @@ watch(
   display: none;
 }
 
-@media (max-width: 960px) {
+@media (max-width: 1023px) {
   .sidebar-backdrop {
     display: block;
     position: fixed;
@@ -242,8 +242,9 @@ watch(
     position: fixed;
     top: var(--header-height);
     left: 0;
-    bottom: 0;
+    width: min(var(--sidebar-width), 88vw);
     height: calc(100vh - var(--header-height));
+    height: calc(100dvh - var(--header-height));
     z-index: 45;
     transform: translateX(-100%);
     transition: transform 0.2s ease;
@@ -252,6 +253,18 @@ watch(
 
   .left-sidebar.open {
     transform: translateX(0);
+  }
+}
+
+@media (max-width: 640px) {
+  .sidebar-filter {
+    font-size: 16px;
+    padding-top: 0.48rem;
+    padding-bottom: 0.48rem;
+  }
+  .sidebar-link {
+    padding: 0.44rem 0.6rem;
+    font-size: 0.9rem;
   }
 }
 </style>

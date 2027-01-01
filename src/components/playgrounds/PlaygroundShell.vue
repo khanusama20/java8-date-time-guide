@@ -69,6 +69,10 @@ async function copyJava() {
 </template>
 
 <style scoped>
+.pg-shell {
+  min-width: 0;
+}
+
 .pg-head {
   margin-bottom: 1.15rem;
 }
@@ -122,6 +126,7 @@ async function copyJava() {
 }
 
 .pg-panel {
+  min-width: 0;
   padding: 1.15rem;
   border-radius: var(--radius-md);
   border: 1px solid var(--border-subtle);
@@ -130,8 +135,10 @@ async function copyJava() {
 
 .panel-title {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
+  gap: 0.35rem;
   font-size: 0.78rem;
   font-weight: 700;
   text-transform: uppercase;
@@ -162,6 +169,7 @@ async function copyJava() {
 
 /* Shared helper classes for child playground forms */
 :deep(.field) {
+  min-width: 0;
   display: flex;
   flex-direction: column;
   gap: 0.3rem;
@@ -182,6 +190,8 @@ async function copyJava() {
 :deep(.field select),
 :deep(.field textarea) {
   width: 100%;
+  max-width: 100%;
+  min-width: 0;
   padding: 0.48rem 0.68rem;
   border-radius: var(--radius-sm);
   border: 1px solid var(--border-strong);
@@ -199,7 +209,7 @@ async function copyJava() {
 
 :deep(.field-row) {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 130px), 1fr));
   gap: 0.65rem;
 }
 
@@ -211,13 +221,17 @@ async function copyJava() {
 }
 
 :deep(.preset-chip) {
-  padding: 0.22rem 0.55rem;
+  max-width: 100%;
+  padding: 0.26rem 0.58rem;
   border-radius: 999px;
   border: 1px solid var(--border-subtle);
   background: var(--bg-elevated);
   font-family: var(--font-mono);
   font-size: 0.72rem;
   color: var(--text-secondary);
+  overflow-wrap: anywhere;
+  text-align: left;
+  white-space: normal;
 }
 
 :deep(.preset-chip:hover),
@@ -254,15 +268,17 @@ async function copyJava() {
 
 :deep(.stat-grid) {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 145px), 1fr));
   gap: 0.55rem;
 }
 
 :deep(.stat-card) {
+  min-width: 0;
   padding: 0.65rem 0.75rem;
   border-radius: var(--radius-sm);
   border: 1px solid var(--border-subtle);
   background: var(--bg-elevated);
+  overflow-wrap: break-word;
 }
 
 :deep(.stat-label) {
@@ -300,6 +316,20 @@ async function copyJava() {
 @media (max-width: 820px) {
   .pg-grid {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .pg-panel {
+    padding: 0.9rem;
+  }
+  :deep(.field input),
+  :deep(.field select),
+  :deep(.field textarea) {
+    font-size: 16px;
+  }
+  :deep(.result-hero-value) {
+    font-size: 1.08rem;
   }
 }
 </style>

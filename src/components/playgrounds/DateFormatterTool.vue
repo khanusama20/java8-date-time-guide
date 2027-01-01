@@ -112,7 +112,9 @@ const javaCode = computed(() => {
 <style scoped>
 .token-table-wrap {
   margin-top: 0.75rem;
+  max-width: 100%;
   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-sm);
 }

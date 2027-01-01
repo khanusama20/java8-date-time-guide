@@ -168,14 +168,16 @@ watch(
 .header-left {
   display: flex;
   align-items: center;
-  gap: 0.65rem;
-  flex-shrink: 0;
+  gap: 0.55rem;
+  min-width: 0;
+  flex: 1 1 auto;
 }
 
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: 0.55rem;
+  gap: 0.5rem;
+  min-width: 0;
   font-weight: 700;
   font-size: 0.98rem;
   letter-spacing: -0.02em;
@@ -184,9 +186,18 @@ watch(
 
 .brand-mark {
   display: inline-flex;
+  flex-shrink: 0;
+}
+
+.brand-title {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .brand-badge {
+  flex-shrink: 0;
   padding: 0.12rem 0.45rem;
   border-radius: 999px;
   font-size: 0.7rem;
@@ -307,7 +318,7 @@ watch(
   }
 }
 
-@media (max-width: 960px) {
+@media (max-width: 1023px) {
   .header-nav,
   .search-trigger {
     display: none;
@@ -315,10 +326,17 @@ watch(
   .mobile-menu-btn,
   .mobile-search-btn {
     display: inline-flex;
+    width: 38px;
+    height: 38px;
   }
   .header-utils {
     padding-left: 0;
     border-left: none;
+    flex-shrink: 0;
+  }
+  .theme-btn {
+    width: 38px;
+    height: 38px;
   }
   .mobile-nav-backdrop {
     display: block;
@@ -332,8 +350,9 @@ watch(
     position: fixed;
     top: var(--header-height);
     left: 0;
-    bottom: 0;
-    width: min(300px, 86vw);
+    height: calc(100vh - var(--header-height));
+    height: calc(100dvh - var(--header-height));
+    width: min(300px, 88vw);
     z-index: 45;
     overflow-y: auto;
     padding: 1rem 0.9rem 2rem;
@@ -359,9 +378,9 @@ watch(
     align-items: center;
     justify-content: space-between;
     gap: 0.5rem;
-    padding: 0.48rem 0.55rem;
+    padding: 0.56rem 0.6rem;
     border-radius: var(--radius-sm);
-    font-size: 0.9rem;
+    font-size: 0.92rem;
     font-weight: 500;
     color: var(--text-secondary);
     transition: color 0.12s ease, background-color 0.12s ease;
@@ -376,6 +395,7 @@ watch(
     font-weight: 600;
   }
   .mod-tag {
+    flex-shrink: 0;
     font-family: var(--font-mono);
     font-size: 0.65rem;
     padding: 0.08rem 0.36rem;
@@ -387,6 +407,10 @@ watch(
 }
 
 @media (max-width: 520px) {
+  .header-inner {
+    padding: 0 0.75rem;
+    gap: 0.5rem;
+  }
   .brand-title {
     font-size: 0.9rem;
   }

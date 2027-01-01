@@ -35,5 +35,7 @@ import { siteConfig } from '@/config/siteConfig'
 
 .js-notice p {
   margin: 0;
+  min-width: 0;
+  overflow-wrap: break-word;
 }
 </style>

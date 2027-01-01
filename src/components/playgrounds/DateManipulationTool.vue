@@ -228,9 +228,14 @@ const javaCode = computed(() => {
 }
 
 .step-row {
-  display: flex;
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr) auto 32px;
   align-items: center;
   gap: 0.4rem;
+}
+
+.step-row:not(:has(.step-val)):not(:has(.step-val-dow)) {
+  grid-template-columns: 20px minmax(0, 1fr) 32px;
 }
 
 .step-idx {
@@ -243,6 +248,7 @@ const javaCode = computed(() => {
 
 .step-row select,
 .step-row input {
+  width: 100%;
   padding: 0.38rem 0.5rem;
   border-radius: var(--radius-sm);
   border: 1px solid var(--border-strong);
@@ -251,16 +257,12 @@ const javaCode = computed(() => {
   min-width: 0;
 }
 
-.step-row > select:first-of-type {
-  flex: 1;
-}
-
 .step-val {
-  width: 68px;
+  width: 72px;
 }
 
 .step-val-dow {
-  width: 112px;
+  width: 118px;
 }
 
 .del-btn {
@@ -307,12 +309,13 @@ const javaCode = computed(() => {
 
 .trace-row {
   display: grid;
-  grid-template-columns: 1fr auto auto;
+  grid-template-columns: minmax(0, 1fr) auto auto;
   align-items: center;
-  gap: 0.6rem;
-  padding: 0.4rem 0.75rem;
+  gap: 0.5rem;
+  padding: 0.45rem 0.7rem;
   font-size: 0.8rem;
   border-bottom: 1px solid var(--border-subtle);
+  overflow-wrap: anywhere;
 }
 
 .trace-row:last-child {
@@ -322,5 +325,21 @@ const javaCode = computed(() => {
 
 .trace-arrow {
   color: var(--text-faint);
+}
+
+@media (max-width: 520px) {
+  .step-row {
+    grid-template-columns: 20px minmax(0, 1fr) 34px;
+    row-gap: 0.35rem;
+  }
+  .step-row .step-val,
+  .step-row .step-val-dow {
+    grid-column: 2 / 4;
+    width: 100%;
+  }
+  .step-row select,
+  .step-row input {
+    font-size: 16px;
+  }
 }
 </style>

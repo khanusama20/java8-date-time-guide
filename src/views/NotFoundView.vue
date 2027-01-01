@@ -45,8 +45,18 @@ p {
 
 .nf-actions {
   display: flex;
+  flex-wrap: wrap;
   justify-content: center;
   gap: 0.75rem;
+}
+
+@media (max-width: 640px) {
+  .not-found {
+    margin: 3rem auto;
+  }
+  .nf-code {
+    font-size: 2.75rem;
+  }
 }
 
 .btn-primary,
